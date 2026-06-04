@@ -52,9 +52,9 @@ class VoteCalculator:
         result = self.votes.aggregate(pipeline)
         return {doc["_id"]: doc["total"] for doc in result}
 
-    def get_last_months_totals(self) -> Dict[str, int]:
+    def get_last_months_totals(self, monts_to_count=2) -> Dict[str, int]:
         """Get vote totals for last 2 months"""
-        months_ago = datetime.now() - timedelta(days=30 * 2)
+        months_ago = datetime.now() - timedelta(days=30 * monts_to_count)
 
         pipeline = [
             {
