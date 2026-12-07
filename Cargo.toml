@@ -1,0 +1,25 @@
+[package]
+name = "gamebot"
+version = "0.2.0"
+edition = "2021"
+description = "Discord bot to poll association members about the games they will play"
+license-file = "LICENSE"
+default-run = "gamebot"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+file-rotate = "0.7"
+futures = "0.3"
+indexmap = { version = "2", features = ["serde"] }
+poise = "0.6"
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "sqlite", "migrate", "macros"] }
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "sync"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["chrono", "fmt", "registry"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "sync", "test-util"] }

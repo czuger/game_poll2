@@ -1,8 +1,7 @@
-cat << 'EOF' | ssh pw
+# Supervisor must run target/release/gamebot from the checkout (it used to run the Python package).
+cat << 'EOF2' | ssh pw
 cd python/game_bot2_staging
 git pull
-pip install --upgrade pip
-pip install .
+cargo build --release
 supervisorctl restart game_bot2_staging
-pyenv version
-EOF
+EOF2

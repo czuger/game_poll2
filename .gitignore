@@ -163,3 +163,16 @@ cython_debug/
 #  and can be added to the global gitignore or merged into this file.  For a more nuclear
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
+
+# Rust
+/target
+
+# SQLite database
+gamebot.sqlite
+gamebot.sqlite-shm
+gamebot.sqlite-wal
+
+# Local configuration (contains the Discord token)
+config.json
+config_prod.json
+config_staging.json

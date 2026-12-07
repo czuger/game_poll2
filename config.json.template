@@ -2,13 +2,11 @@
   "discord": {
     "token": "foo"
   },
-  "mongo": {
-    "user": "root",
-    "pass": "foo",
-    "server": "localhost"
-  }
+  "database": {
+    "path": "gamebot.sqlite"
+  },
   "logging": {
-    "log_direcory": "gamebot",
+    "log_directory": "game_poll2_logs",
     "logging_level": "INFO"
   }
 }

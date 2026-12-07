@@ -8,6 +8,16 @@ A bot to help games associations to schedule gaming session.
 
 https://discord.com/oauth2/authorize?client_id=893236694466326538&scope=bot&permissions=562952101251136
 
-## tests
+## Build & run
 
-`pytest --cov-report html --cov=poll tests/`
+```bash
+cargo build --release
+./target/release/gamebot          # from the repository root, reads config.json (see config.json.template)
+```
+
+Data is stored in a SQLite file (`database.path` in `config.json`, default `gamebot.sqlite`).
+Batch jobs, to run from cron: `scripts/compute_votes.sh <checkout>` and `scripts/clean_polls.sh <checkout>`.
+
+## Tests
+
+`cargo test` (uses in-memory SQLite databases, no external service needed).
